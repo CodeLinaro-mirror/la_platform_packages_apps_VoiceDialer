@@ -193,9 +193,16 @@ public class VoiceDialerActivity extends Activity {
         // MHibdon Sept 20 2011
         mHandler = new Handler();
         mAudioManager = (AudioManager)getSystemService(AUDIO_SERVICE);
-        mToneGenerator = new ToneGenerator(AudioManager.STREAM_RING,
-                ToneGenerator.MAX_VOLUME);
 
+        try {
+            mToneGenerator = new ToneGenerator(AudioManager.STREAM_RING,
+                ToneGenerator.MAX_VOLUME);
+            Log.d(TAG, "mToneGenerator created");
+        } catch (RuntimeException e) {
+            Log.w(TAG, "OnCreate:Exception caught while creating " +
+                "mToneGenerator: " + e);
+            mToneGenerator = null;
+        }
         acquireWakeLock(this);
 
         mState = INITIALIZING;
