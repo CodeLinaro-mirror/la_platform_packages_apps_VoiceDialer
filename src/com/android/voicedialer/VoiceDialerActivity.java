@@ -1,6 +1,9 @@
 /*
  * Copyright (C) 2010 The Android Open Source Project
  *
+ * Copyright (c) 2013, The Linux Foundation. All rights reserved.
+ * Not a Contribution.
+
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -1109,11 +1112,6 @@ public class VoiceDialerActivity extends Activity {
             mAlertDialog.dismiss();
         }
 
-        // set the volume back to the level it was before we started.
-        mAudioManager.setStreamVolume(AudioManager.STREAM_BLUETOOTH_SCO,
-                                      mBluetoothVoiceVolume, 0);
-        mAudioManager.abandonAudioFocus(null);
-
         // shut down bluetooth, if it exists
         if (mBluetoothHeadset != null) {
             mBluetoothHeadset.stopVoiceRecognition(mBluetoothDevice);
@@ -1131,6 +1129,11 @@ public class VoiceDialerActivity extends Activity {
             }
             mRecognizerThread = null;
         }
+
+        // set the volume back to the level it was before we started.
+        mAudioManager.setStreamVolume(AudioManager.STREAM_BLUETOOTH_SCO,
+                                      mBluetoothVoiceVolume, 0);
+        mAudioManager.abandonAudioFocus(null);
 
         // clean up UI
         mHandler.removeCallbacks(mMicFlasher);
