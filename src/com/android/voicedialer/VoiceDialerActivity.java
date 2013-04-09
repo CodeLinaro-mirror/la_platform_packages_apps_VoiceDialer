@@ -1110,11 +1110,6 @@ public class VoiceDialerActivity extends Activity {
             mAlertDialog.dismiss();
         }
 
-        // set the volume back to the level it was before we started.
-        mAudioManager.setStreamVolume(AudioManager.STREAM_BLUETOOTH_SCO,
-                                      mBluetoothVoiceVolume, 0);
-        mAudioManager.abandonAudioFocus(null);
-
         // shut down bluetooth, if it exists
         if (mBluetoothHeadset != null) {
             mBluetoothHeadset.stopVoiceRecognition(mBluetoothDevice);
@@ -1132,6 +1127,11 @@ public class VoiceDialerActivity extends Activity {
             }
             mRecognizerThread = null;
         }
+
+        // set the volume back to the level it was before we started.
+        mAudioManager.setStreamVolume(AudioManager.STREAM_BLUETOOTH_SCO,
+                                      mBluetoothVoiceVolume, 0);
+        mAudioManager.abandonAudioFocus(null);
 
         // clean up UI
         mHandler.removeCallbacks(mMicFlasher);
