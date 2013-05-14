@@ -1,4 +1,12 @@
 LOCAL_PATH:= $(call my-dir)
+
+QRDExt_VOICE_DIALER:=yes
+
+include build/buildplus/target/QRDExt_target.min
+
+ifeq ($(strip $(QRDExt_VOICE_DIALER)),yes)
+
+
 include $(CLEAR_VARS)
 
 LOCAL_MODULE_TAGS := optional
@@ -19,3 +27,5 @@ SREC_CONFIG_TARGET_FILES :=
 
 # Use the following include to make our test apk.
 include $(call all-makefiles-under,$(LOCAL_PATH))
+
+endif
