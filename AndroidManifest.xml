@@ -17,9 +17,11 @@
   
     <application android:theme="@android:style/Theme.Dialog"
         android:label="@string/voiceDialer"
-        android:icon="@drawable/app_voicedialer">
+        android:icon="@drawable/app_voicedialer"
+        android:supportsRtl="true">
         <!--  Initial Page -->
-        <activity android:name="VoiceDialerActivity">
+        <activity android:name="VoiceDialerActivity"
+            android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
