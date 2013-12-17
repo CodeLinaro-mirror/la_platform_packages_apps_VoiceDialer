@@ -19,7 +19,9 @@
         android:label="@string/voiceDialer"
         android:icon="@drawable/app_voicedialer">
         <!--  Initial Page -->
-        <activity android:name="VoiceDialerActivity">
+        <activity android:name="VoiceDialerActivity"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|keyboardHidden|screenSize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
