@@ -182,9 +182,9 @@ public class VoiceDialerActivity extends Activity {
     private WakeLock mWakeLock;
 
 
-    @Override
-    public void onResume() {
-        super.onResume();
+   @Override
+   protected void onCreate(Bundle icicle) {
+       super.onCreate(icicle);
         // TODO: All of this state management and holding of
         // connections to the TTS engine and recognizer really
         // belongs in a service.  The activity can be stopped or deleted
@@ -1099,7 +1099,7 @@ public class VoiceDialerActivity extends Activity {
     }
 
     @Override
-    public void onPause() {
+    protected void onDestroy() {
         synchronized(this) {
             mState = EXITING;
         }
@@ -1142,7 +1142,7 @@ public class VoiceDialerActivity extends Activity {
         }
         unregisterReceiver(mReceiver);
 
-        super.onPause();
+        super.onDestroy();
 
         releaseWakeLock();
     }
